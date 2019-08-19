@@ -1051,7 +1051,7 @@ The selected personnel numbers will be displayed in the left pane
 
 Employee's name and the records for different payroll period results will be displayed in the right pane. The most current payroll period will be highlighted.
 
-
+![](https://raw.githubusercontent.com/palermo-consulting/sap-training-guides/master/5.JPG)
 Figure 5
 
  To view the results for an employee, double click on the desired personnel number. The green indicator in front of each name indicates results exist for the employee. If you have a red indicator it means no results exist for the employee. Diamond indicates that you have no authorization to display that personnel number details.
@@ -1062,56 +1062,56 @@ Other items that can be viewed from this screen include the payment date, for-pe
 
 When you click on a particular record in the right pane for the selected employee, you will get the below shown screen.
 
-
+![](https://raw.githubusercontent.com/palermo-consulting/sap-training-guides/master/6.JPG)
 Figure 6
 
 It displays the data clusters related to particular employee.
 
- WPBP Table (Work Center/Basic Pay)
+### WPBP Table (Work Center/Basic Pay)
 
 On Double Click it will navigate to Basic Pay Payroll Results for a particular employee.
 
-
+![](https://raw.githubusercontent.com/palermo-consulting/sap-training-guides/master/7.JPG)
 Figure 7
 
-RT Table (Result Table)
+### RT Table (Result Table)
 
 The wage types listed in the RT reflect gross, net calculations, benefit transactions, garnishment transactions, etc.
 
 There are two types of View
 
-     Expanded View
-     Collapsed View
+* Expanded View
+* Collapsed View
 
 On Double Click on RT It will navigate to the expanded View
 
-
+![](https://raw.githubusercontent.com/palermo-consulting/sap-training-guides/master/8.JPG)
 Figure 8
 
-RT_ Table
+### RT_ Table
 
 On Double Click on RT It will navigate to the collapsed View
 
-
+![](https://raw.githubusercontent.com/palermo-consulting/sap-training-guides/master/9.JPG)
 Figure 9
 
-CRT Table
+### CRT Table
 
 The Next table is the Cumulative Results Table (CRT) which contains Table CRT contains the cumulations of wage types in table RT over a certain time period.
 
-
+![](https://raw.githubusercontent.com/palermo-consulting/sap-training-guides/master/10.JPG)
 Figure 10
 
-BT Table
+### BT Table
 
 On Double Click on BT It will navigate to the Bank Transactions
 
 Every entry in the Bank Transactions table (BT) of an employee, corresponds to a payment that was created in a payroll period for this employee. However, the employee is not necessarily the payment recipient of all payments.
 
-
+![](https://raw.githubusercontent.com/palermo-consulting/sap-training-guides/master/11.JPG)
 Figure 11
 
-VERSION Table
+### VERSION Table
 
 On Double Click on Version it will navigate to version Tables
 
@@ -1119,44 +1119,39 @@ Table VERSION contains creation data for the payroll result, for example the Rel
 
 Version table is a field string of information related to the creation of the payroll result. It identifies who created the payroll results, when the payroll results were created, and which schema and release was used.
 
-
+![](https://raw.githubusercontent.com/palermo-consulting/sap-training-guides/master/12.JPG)
 Figure 12
 
-PCL2 Table
+### PCL2 Table
 
 On Double Click on PCL2 It will navigate to change access of payroll result
 
 Table PCL2 contains information about the last change access to a payroll result.
 
-
+![](https://raw.githubusercontent.com/palermo-consulting/sap-training-guides/master/13.JPG)
 Figure 13
 
 This table stores key information about the payroll status. It tells you the payroll run date, payroll run time, check date, off-cycle reason if applicable, voided check or reversal indicator if applicable, etc.
 
-VERC Table
+### VERC Table
 
 The Next table is the TAX (Employee Tax details table).
 
 Table VERSC contains organizational information about the payroll result.
 
-
+![](https://raw.githubusercontent.com/palermo-consulting/sap-training-guides/master/14.JPG)
 Figure 14
 
-Function Module for Retrieving data from Payroll Cluster Tables
+### Function Module for Retrieving data from Payroll Cluster Tables
 
 Call Function Module PYXX_GET_RELID_FROM_PERNR to get the area identifier for cluster in tables PCLx .
 
-CALL FUNCTION 'PYXX_GET_RELID_FROM_PERNR'
-
-   EXPORTING
-
-    employee           =   pernr
-
-   IMPORTING
-
-    relid                  = relid 
-
-    molga               = molga
+`CALL FUNCTION 'PYXX_GET_RELID_FROM_PERNR'`
+   `EXPORTING`
+      `employee           =   pernr`
+   `IMPORTING`
+      `relid              = relid `
+      `molga              = molga`
 
 where relid is Area Cluster Identifier
 
@@ -1164,39 +1159,26 @@ where relid is Area Cluster Identifier
 
 Call Function Module CU_READ_RGDIR Passing the Values of molga(Country Grouping from previos Function module)
 
-CALL FUNCTION 'CU_READ_RGDIR'
-
-    EXPORTING
-
-      persnr           = pernr
-
-    IMPORTING
-
-      molga           = molga
-
-    TABLES
-
-      in_rgdir         = in_rgdir
+`CALL FUNCTION 'CU_READ_RGDIR'`
+    `EXPORTING`
+      `persnr           = pernr`
+    `IMPORTING`
+      `molga            = molga`
+    `TABLES`
+      `in_rgdir         = in_rgdir`
 
 where in_rgdir contains cluster Directory (For Export and Import of Payroll Results)
 
 Call Function Module CD_READ_LAST for Reading the RGDIR directory with latest valid record
 
- CALL FUNCTION 'CD_READ_LAST'
-
-    EXPORTING
-
-      begin_date      = pnpbegda
-
-      end_date        = pnpendda
-
-    IMPORTING
-
-      out_seqnr       = out_seqnr
-
-    TABLES
-
-      rgdir           = rgdir
+` CALL FUNCTION 'CD_READ_LAST'`
+    `EXPORTING`
+      `begin_date      = pnpbegda`
+      `end_date        = pnpendda`
+    `IMPORTING`
+      `out_seqnr       = out_seqnr`
+    `TABLES`
+      `rgdir           = rgdir`
 
 where pnpbegda is the Latest Begin date
 
@@ -1208,19 +1190,13 @@ where pnpbegda is the Latest Begin date
 
 Call Function Module to retrieve Payroll Results PYXX_READ_PAYROLL_RESULT
 
-CALL FUNCTION 'PYXX_READ_PAYROLL_RESULT'
-
-      EXPORTING
-
-        clusterid                     = g_relid       "'RM'
-
-        employeenumber        = pernr-pernr
-
-        sequencenumber        = g_seqnr
-
-      CHANGING
-
-        payroll_result               = it_result
+`CALL FUNCTION 'PYXX_READ_PAYROLL_RESULT'`
+      `EXPORTING`
+        `clusterid                     = g_relid       "'RM'`
+        `employeenumber        = pernr-pernr`
+        `sequencenumber        = g_seqnr`
+      `CHANGING`
+        `payroll_result               = it_result`
 
 The Payroll Results are collected in Internal Table It_Result.
 
