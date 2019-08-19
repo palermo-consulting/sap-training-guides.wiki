@@ -1147,10 +1147,15 @@ Figure 14
 Call Function Module PYXX_GET_RELID_FROM_PERNR to get the area identifier for cluster in tables PCLx .
 
 `CALL FUNCTION 'PYXX_GET_RELID_FROM_PERNR'`
+
    `EXPORTING`
+
       `employee           =   pernr`
+
    `IMPORTING`
+
       `relid              = relid `
+
       `molga              = molga`
 
 where relid is Area Cluster Identifier
@@ -1160,11 +1165,17 @@ where relid is Area Cluster Identifier
 Call Function Module CU_READ_RGDIR Passing the Values of molga(Country Grouping from previos Function module)
 
 `CALL FUNCTION 'CU_READ_RGDIR'`
+
     `EXPORTING`
+
       `persnr           = pernr`
+
     `IMPORTING`
+
       `molga            = molga`
+
     `TABLES`
+
       `in_rgdir         = in_rgdir`
 
 where in_rgdir contains cluster Directory (For Export and Import of Payroll Results)
@@ -1172,12 +1183,19 @@ where in_rgdir contains cluster Directory (For Export and Import of Payroll Resu
 Call Function Module CD_READ_LAST for Reading the RGDIR directory with latest valid record
 
 ` CALL FUNCTION 'CD_READ_LAST'`
+
     `EXPORTING`
+
       `begin_date      = pnpbegda`
+
       `end_date        = pnpendda`
+
     `IMPORTING`
+
       `out_seqnr       = out_seqnr`
+
     `TABLES`
+
       `rgdir           = rgdir`
 
 where pnpbegda is the Latest Begin date
@@ -1186,17 +1204,24 @@ where pnpbegda is the Latest Begin date
 
          out_seqnr is the sequence number
 
-*            *rgdir contains Cluster Directory
+         rgdir contains Cluster Directory
 
 Call Function Module to retrieve Payroll Results PYXX_READ_PAYROLL_RESULT
 
 `CALL FUNCTION 'PYXX_READ_PAYROLL_RESULT'`
+
       `EXPORTING`
+
         `clusterid                     = g_relid       "'RM'`
+
         `employeenumber        = pernr-pernr`
+
         `sequencenumber        = g_seqnr`
+
       `CHANGING`
+
         `payroll_result               = it_result`
+
 
 The Payroll Results are collected in Internal Table It_Result.
 
