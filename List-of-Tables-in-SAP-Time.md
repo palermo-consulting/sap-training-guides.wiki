@@ -359,4 +359,4 @@
 * TPT_UIA_NODE_MAP	Assignment of Layout Nodes to Objects	PT
 * TPT_UIA_OBJECT_T	Texts for UIA Objects	PT
 
-See also the file Tables in Cluster B2 (SAP Library - Personnel Time Management (PT)).pdf
+See also the file [Tables in Cluster B2 (SAP Library - Personnel Time Management (PT)).pdf](https://github.com/palermo-consulting/sap-training-guides/blob/master/Tables%20in%20Cluster%20B2%20(SAP%20Library%20-%20Personnel%20Time%20Management%20(PT)).pdf)
